@@ -1,0 +1,45 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Dialog
+        id="masterDataDialog"
+        title=""
+
+    >
+        <VBox class="sapUiSmallMargin">
+
+            <!-- Upload Excel -->
+            <HBox class="sapUiSmallMarginBottom" alignItems="Center">
+                <Button
+                    text="Model Master"
+                    type="Emphasized"
+                    class="sapUiSmallMarginBegin"
+                    press="OnModelMaster"
+                />
+                <Button
+                    text="Pricing Component"
+                    type="Emphasized"
+                    class="sapUiSmallMarginBegin"
+                    press="OnpricingComponent"
+                />
+                <Button
+                    text="Region Master"
+                    type="Emphasized"
+                    class="sapUiSmallMarginBegin"
+                    press="OnregionMaster"
+                />
+                <Button
+                    text="Partcode Master"
+                    type="Emphasized"
+                    class="sapUiSmallMarginBegin"
+                    press="OnpartcodeMaster"
+                />
+            </HBox>
+        </VBox>
+
+        <endButton>
+            <Button text="Close" press="onCloseMasterDialog" />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

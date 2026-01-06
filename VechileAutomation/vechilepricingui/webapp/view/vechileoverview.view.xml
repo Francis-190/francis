@@ -1,0 +1,220 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:table="sap.ui.table"
+    controllerName="vechilepricingui.controller.vechileoverview"
+>
+    <Page
+        title="Vehicle Pricing"
+        enableScrolling="false"
+    >
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <HBox alignItems="End">
+                    <VBox class="sapUiSmallMarginEnd">
+                        <Text text="Region" />
+                        <MultiComboBox
+                            id="idRegionMCB"
+                            width="300px"
+                            items="{ path: '/BikePricing' }"
+                        >
+                            <core:Item
+                                key="{state}"
+                                text="{= ${regionCode} + ' - ' + ${state} }"
+                            />
+                        </MultiComboBox>
+                    </VBox>
+
+                    <VBox class="sapUiSmallMarginEnd">
+                        <Text text="Model" />
+                        <MultiComboBox
+                            id="idModelMCB"
+                            width="300px"
+                            items="{ path: '/BikePricing' }"
+                        >
+                            <core:Item
+                                key="{mtsModel}"
+                                text="{mtsModel}"
+                            />
+                        </MultiComboBox>
+                    </VBox>
+
+                    <VBox class="sapUiSmallMarginEnd">
+                        <Text text="MTO / MTS" />
+                        <MultiComboBox
+                            id="idMtoMtsMCB"
+                            width="200px"
+                            items="{ path: '/BikePricing' }"
+                        >
+                            <core:Item
+                                key="{mtoMts}"
+                                text="{mtoMts}"
+                            />
+                        </MultiComboBox>
+                    </VBox>
+
+                    <Button
+                        text="Go"
+                        type="Accept"
+                        press="onGoPress"
+                    />
+                </HBox>
+
+                <ToolbarSpacer />
+
+                <!-- <Button icon="sap-icon://excel-attachment" press="onExport" text="Download Excel template"/>
+                <Button icon="sap-icon://excel-attachment" press="onExport" text="upload"/> -->
+
+                <!-- <Button
+                    icon="sap-icon://excel-attachment"
+                    text="Excel"
+                    press="onExcelPress"
+                /> -->
+            </VBox>
+
+            <VBox
+                height="100%"
+                fitContainer="true"
+            >
+                <Bar>
+                    <contentRight>
+                        <Button
+                            icon="sap-icon://excel-attachment"
+                            text="Excel"
+                            press="onExcelPress"
+                        />
+                        <Button
+                            id="processcalculation"
+                            text="Process Calculation"
+                            type="Accept"
+                            press="processcalculation"
+                        />
+                        <Button
+                            id="masterdata"
+                            text="Edit Master Data"
+                            type="Attention"
+                            press="masterdata"
+                        />
+                    </contentRight>
+                </Bar>
+                <table:Table
+                    id="idvechileTable"
+                    width="100%"
+                    rows="{
+                        path: '/BikePricing',
+                        sorter: { path: 'regionCode', descending: false }
+                    }"
+                    visibleRowCountMode="Auto"
+                    minAutoRowCount="14"
+                    selectionMode="Single"
+                    selectionBehavior="RowOnly"
+                    enableColumnReordering="true"
+                    enableCellFilter="true"
+                    enableBusyIndicator="true"
+                    rowSelectionChange="navigateToObject"
+                >
+                    <table:Column width="180px">
+                        <Label text="Model" />
+                        <table:template>
+                            <Text text="{mtsModel}" />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column width="150px">
+                        <Label text="Region Code" />
+                        <table:template>
+                            <Text
+                                text="{= ${regionCode} + ' - ' + ${state} }"
+                            />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column width="120px">
+                        <Label text="MTO / MTS" />
+                        <table:template>
+                            <Text text="{mtoMts}" />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column width="160px">
+                        <Label text="Ex-Showroom" />
+                        <table:template>
+                            <Input value="{exShowroomPrice}" />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column width="140px">
+                        <Label text="NSP" />
+                        <table:template>
+                            <Input value="{mtsNSP}" />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column width="130px">
+                        <Label text="Incremental" />
+                        <table:template>
+                            <Text text="{incrementalMargin}" />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column width="130px">
+                        <Label text="Actual NSP" />
+                        <table:template>
+                            <Text text="{otherExpenses}" />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column width="130px">
+                        <Label text="Dealer Cost" />
+                        <table:template>
+                            <Text text="{dealerCost}" />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column width="150px">
+                        <Label text="Total Dealer Margin" />
+                        <table:template>
+                            <Text text="{totalDealerMargin}" />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column width="120px">
+                        <Label text="NDP" />
+                        <table:template>
+                            <Text text="{ndp}" />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column width="120px">
+                        <Label text="BASIC" />
+                        <table:template>
+                            <Text text="{basicPrice}" />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column width="120px">
+                        <Label text="GST" />
+                        <table:template>
+                            <Text text="{gstAmount}" />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column width="160px">
+                        <Label text="Actual Ex-Showroom" />
+                        <table:template>
+                            <Text text="{exShowroomPrice}" />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column width="140px">
+                        <Label text="On Road" />
+                        <table:template>
+                            <Text text="{onRoadPrice}" />
+                        </table:template>
+                    </table:Column>
+                </table:Table>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

@@ -1,0 +1,39 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Dialog
+        id="excelDialog"
+        title="Excel Options"
+
+    >
+        <VBox class="sapUiSmallMargin">
+
+            <!-- Upload Excel -->
+            <HBox class="sapUiSmallMarginBottom" alignItems="Center">
+                <core:Icon src="sap-icon://upload" size="1.5rem" />
+                <Button
+                    text="Upload Excel"
+                    type="Emphasized"
+                    class="sapUiSmallMarginBegin"
+                    press="onUploadExcel"
+                />
+            </HBox>
+
+            <!-- Download Template -->
+            <HBox alignItems="Center">
+                <core:Icon src="sap-icon://download" size="1.5rem" />
+                <Button
+                    text="Download Template"
+                    class="sapUiSmallMarginBegin"
+                    press="onExport"
+                />
+            </HBox>
+
+        </VBox>
+
+        <endButton>
+            <Button text="Close" press="onCloseExcelDialog" />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

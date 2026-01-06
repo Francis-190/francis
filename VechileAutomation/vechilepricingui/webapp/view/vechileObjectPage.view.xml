@@ -1,0 +1,62 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    controllerName="vechilepricingui.controller.vechileObjectPage"
+    displayBlock="true">
+
+    <uxap:ObjectPageLayout id="objectPage">
+
+        <uxap:headerTitle>
+            <uxap:ObjectPageHeader
+                objectTitle="{mtsModel}"
+                objectSubtitle="{ID}" />
+        </uxap:headerTitle>
+
+        <uxap:sections>
+
+            <uxap:ObjectPageSection title="Pricing Details">
+                <uxap:ObjectPageSubSection>
+                    <VBox class="sapUiSmallMargin">
+                        <Text text="Ex-Showroom: {exShowroomPrice}" />
+                        <Text text="NSP: {mtsNSP}" />
+                        <Text text="On Road Price: {onRoadPrice}" />
+                    </VBox>
+                </uxap:ObjectPageSubSection>
+            </uxap:ObjectPageSection>
+
+            <uxap:ObjectPageSection title="Cost Breakdown">
+                <uxap:ObjectPageSubSection>
+                    <VBox class="sapUiSmallMargin">
+                        <Text text="Dealer Cost: {dealerCost}" />
+                        <Text text="Incremental Margin: {incrementalMargin}" />
+                        <Text text="Total Dealer Margin: {totalDealerMargin}" />
+                    </VBox>
+                </uxap:ObjectPageSubSection>
+            </uxap:ObjectPageSection>
+
+            <uxap:ObjectPageSection title="Taxes">
+                <uxap:ObjectPageSubSection>
+                    <VBox class="sapUiSmallMargin">
+                        <Text text="Basic Price: {basicPrice}" />
+                        <Text text="GST Amount: {gstAmount}" />
+                    </VBox>
+                </uxap:ObjectPageSubSection>
+            </uxap:ObjectPageSection>
+
+            <uxap:ObjectPageSection title="Summary">
+                <uxap:ObjectPageSubSection>
+                    <VBox class="sapUiSmallMargin">
+                        <ObjectStatus
+                            title="Final On-Road Price"
+                            text="{onRoadPrice}"
+                            state="Success" />
+                    </VBox>
+                </uxap:ObjectPageSubSection>
+            </uxap:ObjectPageSection>
+
+        </uxap:sections>
+
+    </uxap:ObjectPageLayout>
+
+</mvc:View>

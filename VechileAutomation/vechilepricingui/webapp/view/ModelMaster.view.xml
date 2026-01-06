@@ -1,0 +1,88 @@
+<mvc:View
+    controllerName="vechilepricingui.controller.ModelMaster"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+    displayBlock="true">
+
+    <Page
+        title="Model Master"
+        showNavButton="true"
+        navButtonPress="onNavBack">
+
+        <content>
+
+<table:Table
+    id="modelMasterTable"
+    rows="{/ModelMaster}"
+    visibleRowCount="6"
+    selectionMode="Single"
+    width="100%">
+
+    <table:extension>
+        <OverflowToolbar>
+            <Title text="Model Master" level="H2"/>
+            <ToolbarSpacer/>
+            <Button text="Add Row" icon="sap-icon://add" press="onAddRow"/>
+            <Button text="Save" icon="sap-icon://save" type="Emphasized" press="onSave"/>
+        </OverflowToolbar>
+    </table:extension>
+
+    <table:columns>
+
+        <table:Column width="15%">
+            <Label text="Model Code"/>
+            <table:template>
+                <Text text="{modelCode}" />
+            </table:template>
+        </table:Column>
+
+        <table:Column width="10%">
+            <Label text="CC"/>
+            <table:template>
+                <Text text="{cc}" />
+            </table:template>
+        </table:Column>
+
+        <table:Column width="20%">
+            <Label text="Description"/>
+            <table:template>
+                <Input value="{description}" />
+            </table:template>
+        </table:Column>
+
+        <table:Column width="20%">
+            <Label text="Model Family"/>
+            <table:template>
+                <Input value="{modelFamily}" />
+            </table:template>
+        </table:Column>
+
+        <table:Column width="10%">
+            <Label text="UOM"/>
+            <table:template>
+                <Input value="{umo}" />
+            </table:template>
+        </table:Column>
+
+        <table:Column width="12%">
+            <Label text="Dealer Margin (%)"/>
+            <table:template>
+                <Input value="{dealerMargin}" type="Number"/>
+            </table:template>
+        </table:Column>
+
+        <table:Column width="13%">
+            <Label text="MIY Markup (%)"/>
+            <table:template>
+                <Input value="{MIYmarkup}" type="Number"/>
+            </table:template>
+        </table:Column>
+
+    </table:columns>
+</table:Table>
+
+
+        </content>
+    </Page>
+</mvc:View>
